@@ -254,7 +254,7 @@
                 <div class="column right">
                     <div class="text">Message me</div>
                     <!-- <form class="contact-form" action="#" method="POST"> -->
-                    <form class="contact-form" action="" method="">
+                    <form class="contact-form" action="#" method="" onsubmit="">
                         <div class="fields">
                             <div class="field name">
                                 <input type="text" id="name" class="fullname" name="name" placeholder="Name">
@@ -271,7 +271,7 @@
                                 placeholder="Message.."></textarea>
                         </div>
                         <div class="button-area">
-                            <button class="send-msg" type="submit" name="send" onclick="check(event)">Send
+                            <button class="send-msg" id="submit" type="button" name="send" onclick="check()">Send
                                 message</button>
                         </div>
                     </form>
@@ -279,45 +279,6 @@
             </div>
         </div>
     </section>
-    <script>
-        function check(event) {
-            event.preventDefault();
-            const url = "http://127.0.0.1:8000/contact_me/send_message/";
-            var name = document.getElementById('name').value
-            var subject = document.getElementById('subject').value
-            var message = document.getElementById('message').value
-            var email = document.getElementById('email').value
-            const data = {
-                "email": document.getElementById('email').value,
-                'name': document.getElementById('name').value,
-                'message': document.getElementById('message').value,
-                'subject': document.getElementById('subject').value
-            };
-            const other_params = {
-                headers: { "content-type": "application/json; charset=UTF-8" },
-                body: data,
-                method: "POST",
-                mode: "cors"
-            };
-            fetch(url, other_params)
-                .then(function (response) {
-                    if (response.ok) {
-                        return response.json();
-                    } else {
-                        throw new Error("Could not reach the API: " + response.statusText);
-                    }
-                // }).then(function (data) {
-                //     document.getElementById("message").innerHTML = data.encoded;
-                // }).catch(function (error) {
-                //     document.getElementById("message").innerHTML = error.message;
-                // });
-            return true;
-
-            console.log("working", name, subject, email, message)
-
-        }
-    </script>
-
     <!-- footer section start -->
     <footer>
         <span>
@@ -325,8 +286,8 @@
             2021 All rights reserved.
         </span>
     </footer>
-
     <script src="script.js"></script>
+    <script src="api_script.js"></script>
 </body>
 
 </html>
