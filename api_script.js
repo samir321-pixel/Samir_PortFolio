@@ -1,6 +1,6 @@
 
 function check() {
-    const url = "http://127.0.0.1:8000/contact_me/send_message/";
+    const url = "https://samir-backend.herokuapp.com/contact_me/send_message/";
     var name = document.getElementById('name').value
     var subject = document.getElementById('subject').value
     var message = document.getElementById('message').value
@@ -20,7 +20,8 @@ function check() {
     fetch(url, other_params)
         .then(function (response) {
             if (response.ok) {
-                console.log(response.json())
+                window.location.reload();
+                //console.log(response.json())
                 return response.json();
             } else {
                 throw new Error("Could not reach the API: " + response.statusText);
@@ -30,12 +31,7 @@ function check() {
         }).catch(function (error) {
             document.getElementById("message").innerHTML = error.message;
         });
-        if (document.getElementById("submit").onsubmit){
-            window.location.reload();
-        }
-        else{
-            window.location.reload();
-        }
+   
     return true;
     console.log("working", name, subject, email, message)
 }
